@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Strict Brand Palette — DO NOT add additional dominant colors */
+  --color-aqua: #9BCDC8;
+  --color-raspberry: #910048;
+  --color-ivory: #F5F1E9;
+  --color-charcoal: #252525;
+  --color-white: #FFFFFF;
+
+  /* Semantic aliases */
+  --color-background: var(--color-ivory);
+  --color-foreground: var(--color-charcoal);
+
+  /* Typography */
+  --font-sans: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+}
+
+@layer base {
+  html {
+    background-color: #F5F1E9;
+    color: #252525;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F5F1E9;
+    color: #252525;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #910048;
+    color: #FFFFFF;
+  }
+
+  /* Refined keyboard focus ring using brand accent */
+  :focus-visible {
+    outline: 2px solid #910048;
+    outline-offset: 3px;
+  }
+
+  /* Subtle editorial anchor scroll margin for sticky nav */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+/* Swiss hairline utility for fine architectural dividers */
+.editorial-rule {
+  border-color: color-mix(in srgb, #252525 18%, transparent);
+}
+
+.editorial-rule-light {
+  border-color: color-mix(in srgb, #F5F1E9 22%, transparent);
+}
+
+/* Crisp architectural dot grid (subtle, strictly charcoal ink) */
+.swiss-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(37, 37, 37, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 37, 37, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Inverted subtle grid for Deep Raspberry closing section */
+.swiss-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(245, 241, 233, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 241, 233, 0.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
