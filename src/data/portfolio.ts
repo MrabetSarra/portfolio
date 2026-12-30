@@ -126,7 +126,7 @@ export const HERO = {
   primaryCta: "Explore My Work",
   secondaryCta: "Get in Touch",
   portraitLabel: "Portrait of Sarra Mrabet",
-  portraitSrc: "/images/portrait-hero.jpg" as string | undefined,
+  portraitSrc: "/images/sarra-portrait.jpg" as string | undefined,
 };
 
 export const ABOUT = {

@@ -101,7 +101,7 @@ export function Hero() {
                 label={HERO.portraitLabel}
                 imageSrc={HERO.portraitSrc}
                 imageAlt={`Portrait of ${SITE.fullName}`}
-                imagePosition="object-bottom"
+                imagePosition="object-top"
                 priority
                 index="PORTRAIT"
               />
