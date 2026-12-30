@@ -2,6 +2,7 @@
 
 import React from "react";
 import { MotionConfig } from "framer-motion";
+import { BackgroundMesh } from "./BackgroundMesh";
 import { ScrollHairline } from "./MotionPrimitives";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
@@ -15,17 +16,20 @@ import { Contact } from "./Contact";
 export function PortfolioShell() {
   return (
     <MotionConfig reducedMotion="user">
-      <ScrollHairline />
-      <Navbar />
-      <main id="main-content">
-        <Hero />
-        <About />
-        <SelectedWork />
-        <Expertise />
-        <Experience />
-        <BeyondCode />
-      </main>
-      <Contact />
+      <BackgroundMesh />
+      <div className="relative z-10">
+        <ScrollHairline />
+        <Navbar />
+        <main id="main-content">
+          <Hero />
+          <About />
+          <SelectedWork />
+          <Expertise />
+          <Experience />
+          <BeyondCode />
+        </main>
+        <Contact />
+      </div>
     </MotionConfig>
   );
 }

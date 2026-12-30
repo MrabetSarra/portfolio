@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Manrope } from "next/font/google";
+import { Manrope, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -20,16 +19,16 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   title: "Sarra Mrabet — Software Engineer & Full-Stack Developer",
   description:
-    "Editorial portfolio foundation for Sarra Mrabet, Software Engineer and Full-Stack Developer. Visual identity, typography, and layout prototype with placeholder content.",
+    "Personal portfolio foundation for Sarra Mrabet, Software Engineer and Full-Stack Developer. Design system, typography, and layout prototype with placeholder content.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${manrope.variable} scroll-smooth`}
+      className={`${spaceGrotesk.variable} ${manrope.variable}`}
     >
-      <body className="min-h-screen bg-ivory font-sans text-charcoal antialiased">
+      <body className="min-h-screen bg-midnight font-sans text-ivory antialiased">
         {children}
       </body>
     </html>

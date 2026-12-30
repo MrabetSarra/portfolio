@@ -11,9 +11,7 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 36);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -35,24 +33,26 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-250 ${
           scrolled
-            ? "border-b border-charcoal/12 bg-ivory/95 backdrop-blur-sm"
-            : "border-b border-transparent bg-ivory/80"
+            ? "border-b border-white/12 surface-panel-strong"
+            : "border-b border-white/8 bg-midnight/45 backdrop-blur-sm"
         }`}
       >
-        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 md:px-10 lg:px-14">
+        <div className="mx-auto flex h-[4.5rem] max-w-[1380px] items-center justify-between px-6 md:px-10 lg:px-14">
           {/* Personal Wordmark */}
           <a
             href="#home"
-            className="group flex items-center gap-2.5 text-charcoal"
+            className="group flex items-center gap-3 text-ivory"
             aria-label="Sarra Mrabet — Home"
           >
             <span
-              className="inline-block h-2 w-2 bg-raspberry transition-transform duration-300 group-hover:rotate-45"
+              className="inline-flex h-7 w-7 items-center justify-center bg-raspberry font-display text-[11px] font-bold tracking-[0.04em] text-white transition-colors duration-200 group-hover:bg-aqua group-hover:text-midnight"
               aria-hidden="true"
-            />
-            <span className="text-[12px] font-bold uppercase tracking-[0.26em] text-charcoal">
+            >
+              SM
+            </span>
+            <span className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-ivory">
               {SITE.wordmark}
             </span>
           </a>
@@ -60,31 +60,31 @@ export function Navbar() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-9 md:flex"
+            className="hidden items-center gap-8 md:flex"
           >
             {SITE.nav.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="group relative py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-charcoal/78 transition-colors duration-200 hover:text-charcoal"
+                className="group relative py-1 text-[12px] font-medium tracking-[0.04em] text-ivory/80 transition-colors duration-200 hover:text-aqua"
               >
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 bg-raspberry transition-transform duration-300 ease-out group-hover:scale-x-100"
+                  className="absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 bg-aqua transition-transform duration-250 ease-out group-hover:scale-x-100"
                 />
               </a>
             ))}
           </nav>
 
-          {/* Desktop Contact CTA */}
+          {/* Desktop CTA */}
           <div className="hidden md:block">
             <a
               href="#contact"
-              className="group inline-flex items-center gap-2 border border-raspberry bg-raspberry px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-charcoal hover:border-charcoal"
+              className="group inline-flex items-center gap-2 bg-raspberry px-4 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-white transition-colors duration-200 hover:bg-aqua hover:text-midnight"
             >
-              <span>Let’s Talk</span>
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <span>Contact</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </div>
 
@@ -94,14 +94,14 @@ export function Navbar() {
             onClick={() => setMenuOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={menuOpen}
-            className="inline-flex h-11 w-11 items-center justify-center border border-charcoal/20 text-charcoal transition-colors hover:border-raspberry hover:text-raspberry md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center border border-white/22 text-ivory transition-colors hover:border-aqua hover:text-aqua md:hidden"
           >
-            <Menu className="h-5 w-5" strokeWidth={1.6} />
+            <Menu className="h-5 w-5" strokeWidth={1.75} />
           </button>
         </div>
       </header>
 
-      {/* Full-Screen Editorial Mobile Navigation */}
+      {/* Mobile Navigation Overlay */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -112,57 +112,59 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-            className="fixed inset-0 z-50 flex flex-col justify-between bg-raspberry px-6 py-6 text-ivory md:hidden"
+            transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
+            className="fixed inset-0 z-50 flex flex-col justify-between bg-midnight/96 px-6 py-6 text-ivory backdrop-blur-lg md:hidden"
           >
-            <div className="flex items-center justify-between border-b border-ivory/20 pb-5">
-              <span className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.26em]">
-                <span className="inline-block h-2 w-2 bg-aqua" aria-hidden="true" />
+            <div className="flex items-center justify-between border-b border-white/14 pb-5">
+              <span className="flex items-center gap-3 font-display text-[13px] font-semibold uppercase tracking-[0.2em]">
+                <span className="inline-flex h-7 w-7 items-center justify-center bg-raspberry text-[11px] font-bold tracking-[0.04em] text-white">
+                  SM
+                </span>
                 {SITE.wordmark}
               </span>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex h-11 w-11 items-center justify-center border border-ivory/35 text-ivory transition-colors hover:border-aqua hover:text-aqua"
+                className="inline-flex h-10 w-10 items-center justify-center border border-white/25 text-ivory transition-colors hover:border-aqua hover:text-aqua"
               >
-                <X className="h-5 w-5" strokeWidth={1.6} />
+                <X className="h-5 w-5" strokeWidth={1.75} />
               </button>
             </div>
 
-            <nav className="flex flex-col gap-2 py-8" aria-label="Mobile primary">
+            <nav className="flex flex-col py-6" aria-label="Mobile primary">
               {SITE.nav.map((item, idx) => (
                 <motion.a
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
-                    duration: 0.5,
-                    delay: 0.08 + idx * 0.06,
+                    duration: 0.4,
+                    delay: 0.05 + idx * 0.05,
                     ease: EDITORIAL_EASE,
                   }}
-                  className="group flex items-baseline justify-between border-b border-ivory/15 py-3.5"
+                  className="group flex items-center justify-between border-b border-white/12 py-4"
                 >
-                  <span className="font-display text-5xl leading-none tracking-[-0.01em] text-ivory transition-transform duration-300 group-hover:translate-x-2">
+                  <span className="font-display text-3xl font-medium tracking-[-0.02em] text-ivory transition-transform duration-200 group-hover:translate-x-1.5 group-hover:text-aqua">
                     {item.label}
                   </span>
-                  <span className="text-[11px] font-semibold tabular-nums tracking-[0.2em] text-aqua">
+                  <span className="font-display text-xs font-semibold tabular-nums text-aqua">
                     0{idx + 1}
                   </span>
                 </motion.a>
               ))}
             </nav>
 
-            <div className="space-y-4 border-t border-ivory/20 pt-5">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ivory/75">
+            <div className="space-y-4 border-t border-white/14 pt-5">
+              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-ivory/70">
                 {SITE.positioning}
               </p>
               <a
                 href="#contact"
                 onClick={() => setMenuOpen(false)}
-                className="inline-flex w-full items-center justify-center gap-2 bg-aqua px-6 py-4 text-[11px] font-bold uppercase tracking-[0.22em] text-charcoal transition-colors hover:bg-white"
+                className="inline-flex w-full items-center justify-center gap-2 bg-raspberry px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-aqua hover:text-midnight"
               >
                 <span>Start a Conversation</span>
                 <ArrowUpRight className="h-4 w-4" />

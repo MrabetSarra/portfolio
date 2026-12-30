@@ -3,85 +3,68 @@
 import React from "react";
 import { BEYOND_CODE } from "@/data/portfolio";
 import { ArtworkFrame } from "./ArtworkFrame";
-import {
-  HairlineRule,
-  LineReveal,
-  Reveal,
-  SectionLabel,
-} from "./MotionPrimitives";
+import { LineReveal, Reveal, SectionLabel } from "./MotionPrimitives";
 
 export function BeyondCode() {
   return (
     <section
       id="beyond"
-      className="relative bg-white py-24 text-charcoal md:py-32 lg:py-36"
+      className="relative py-20 text-ivory md:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        <HairlineRule className="mb-10" />
-
-        <div className="mb-16 grid grid-cols-1 items-end gap-8 md:mb-20 lg:grid-cols-12">
-          <div className="lg:col-span-8">
+      <div className="mx-auto max-w-[1380px] px-6 md:px-10 lg:px-14">
+        <div className="mb-14 grid grid-cols-1 items-end gap-6 border-b border-white/14 pb-8 md:mb-16 lg:grid-cols-12">
+          <div className="lg:col-span-7">
             <SectionLabel
               index={BEYOND_CODE.sectionIndex}
               label={BEYOND_CODE.sectionLabel}
-              className="mb-6"
+              className="mb-5"
             />
-            <h2 className="font-display text-[clamp(2.8rem,6vw,5.4rem)] font-normal leading-[0.95] tracking-[-0.025em] text-charcoal">
+            <h2 className="font-display text-[clamp(2.1rem,4.2vw,3.5rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-white">
               <LineReveal>
                 {BEYOND_CODE.headlineLead}{" "}
-                <em className="italic text-raspberry">
+                <span className="text-aqua">
                   {BEYOND_CODE.headlineItalic}
-                </em>
+                </span>
               </LineReveal>
             </h2>
           </div>
 
-          <Reveal delay={0.12} className="lg:col-span-4 lg:pb-2">
-            <p className="text-[14px] leading-[1.75] text-charcoal/75 md:text-[15px]">
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <p className="max-w-md text-[14px] leading-[1.72] text-ivory/78 md:text-[15px] lg:ml-auto">
               {BEYOND_CODE.intro}
             </p>
           </Reveal>
         </div>
 
-        {/* Asymmetric Editorial Gallery (staggered vertical offset on desktop) */}
-        <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-12 md:gap-8 lg:gap-10">
-          {BEYOND_CODE.items.map((item, idx) => {
-            const colClass =
-              idx === 0
-                ? "md:col-span-4"
-                : idx === 1
-                ? "md:col-span-4 md:mt-16"
-                : "md:col-span-4 md:mt-6";
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+          {BEYOND_CODE.items.map((item, idx) => (
+            <Reveal key={item.id} delay={idx * 0.06}>
+              <article className="surface-panel group flex h-full flex-col border border-white/14 p-3 transition-colors duration-200 hover:border-aqua/45">
+                <ArtworkFrame
+                  variant={item.artworkVariant}
+                  surface={item.tone}
+                  aspectClass="aspect-square"
+                  label={item.aspectLabel}
+                  imageSrc={item.imageSrc}
+                  imageAlt={item.aspectLabel}
+                  imagePosition={item.imagePosition ?? "object-center"}
+                  index={item.index}
+                />
 
-            const aspectClass = idx === 1 ? "aspect-[4/5]" : "aspect-[4/3]";
-
-            return (
-              <Reveal key={item.id} delay={idx * 0.08} className={colClass}>
-                <article className="group">
-                  <ArtworkFrame
-                    variant={item.artworkVariant}
-                    surface={item.tone}
-                    aspectClass={aspectClass}
-                    label={item.aspectLabel}
-                    imageSrc={item.imageSrc}
-                    index={item.index}
-                  />
-
-                  <div className="mt-5 border-t border-charcoal/18 pt-4">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-raspberry">
-                      {item.category}
-                    </p>
-                    <h3 className="mt-2 font-display text-3xl leading-[1.08] tracking-[-0.015em] text-charcoal">
-                      {item.title}
-                    </h3>
-                    <p className="mt-3 text-[14px] leading-[1.72] text-charcoal/75">
-                      {item.description}
-                    </p>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
+                <div className="flex flex-1 flex-col p-4 pt-5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-aqua">
+                    {item.category}
+                  </p>
+                  <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-white md:text-2xl">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-[14px] leading-[1.7] text-ivory/78">
+                    {item.description}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

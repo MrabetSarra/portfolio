@@ -1,35 +1,42 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Strict Brand Palette — DO NOT add additional dominant colors */
+  /* Harmonized Palette — matched to the midnight network background */
+  --color-midnight: #06101B;
+  --color-midnight-panel: #0B1929;
   --color-aqua: #9BCDC8;
   --color-raspberry: #910048;
   --color-ivory: #F5F1E9;
-  --color-charcoal: #252525;
+  --color-charcoal: #131F2D;
   --color-white: #FFFFFF;
 
   /* Semantic aliases */
-  --color-background: var(--color-ivory);
-  --color-foreground: var(--color-charcoal);
+  --color-background: var(--color-midnight);
+  --color-foreground: var(--color-ivory);
 
-  /* Typography */
+  /* Typography — Two coherent families */
   --font-sans: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
 }
 
 @layer base {
   html {
-    background-color: #F5F1E9;
-    color: #252525;
-    scroll-behavior: smooth;
+    background-color: #06101B;
+    color: #F5F1E9;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
-    background-color: #F5F1E9;
-    color: #252525;
+    background-color: #06101B;
+    color: #F5F1E9;
     font-family: var(--font-sans);
     overflow-x: hidden;
   }
@@ -39,39 +46,37 @@
     color: #FFFFFF;
   }
 
-  /* Refined keyboard focus ring using brand accent */
   :focus-visible {
-    outline: 2px solid #910048;
+    outline: 2px solid #9BCDC8;
     outline-offset: 3px;
   }
 
-  /* Subtle editorial anchor scroll margin for sticky nav */
-  section[id] {
-    scroll-margin-top: 5.5rem;
+  section[id],
+  footer[id] {
+    scroll-margin-top: 5rem;
   }
 }
 
-/* Swiss hairline utility for fine architectural dividers */
-.editorial-rule {
-  border-color: color-mix(in srgb, #252525 18%, transparent);
+/* Restrained dark-navy architectural panel letting the network shimmer through */
+.surface-panel {
+  background-color: rgba(8, 20, 34, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-.editorial-rule-light {
-  border-color: color-mix(in srgb, #F5F1E9 22%, transparent);
+.surface-panel-strong {
+  background-color: rgba(7, 17, 29, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
-/* Crisp architectural dot grid (subtle, strictly charcoal ink) */
-.swiss-grid-subtle {
-  background-image:
-    linear-gradient(to right, rgba(37, 37, 37, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 37, 37, 0.055) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-/* Inverted subtle grid for Deep Raspberry closing section */
-.swiss-grid-light {
-  background-image:
-    linear-gradient(to right, rgba(245, 241, 233, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 241, 233, 0.06) 1px, transparent 1px);
-  background-size: 72px 72px;
+/* Subtle readability vignette over the fixed background image */
+.bg-mesh-scrim {
+  background:
+    radial-gradient(
+      ellipse 78% 68% at 50% 48%,
+      rgba(6, 16, 27, 0.34) 0%,
+      rgba(6, 16, 27, 0.56) 65%,
+      rgba(6, 16, 27, 0.72) 100%
+    );
 }

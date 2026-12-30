@@ -1,249 +1,285 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { SELECTED_WORK, type ProjectItem } from "@/data/portfolio";
 import { ArtworkFrame } from "./ArtworkFrame";
-import {
-  HairlineRule,
-  LineReveal,
-  Reveal,
-  SectionLabel,
-} from "./MotionPrimitives";
+import { LineReveal, Reveal, SectionLabel } from "./MotionPrimitives";
 import { ProjectDrawer } from "./ProjectDrawer";
 
-function CaseStudyMeta({
-  project,
-  inverted = false,
-}: {
-  project: ProjectItem;
-  inverted?: boolean;
-}) {
+function CaseStudyMeta({ project }: { project: ProjectItem }) {
   return (
-    <div
-      className={`flex flex-wrap items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] ${
-        inverted ? "text-charcoal/80" : "text-charcoal/65"
-      }`}
-    >
-      <span className="tabular-nums text-raspberry">{project.index}</span>
-      <span className="h-px w-5 bg-charcoal/30" aria-hidden="true" />
+    <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory/70">
+      <span className="font-display tabular-nums text-aqua">
+        {project.index}
+      </span>
+      <span className="h-3 w-px bg-white/25" aria-hidden="true" />
       <span>{project.category}</span>
-      <span className="h-1 w-1 bg-raspberry" aria-hidden="true" />
+      <span className="h-1 w-1 bg-aqua/70" aria-hidden="true" />
       <span className="tabular-nums">{project.year}</span>
     </div>
   );
 }
 
-function CaseStudyAction({ onClick }: { onClick: () => void }) {
+function CaseStudySpecs({ project }: { project: ProjectItem }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="group/btn inline-flex items-center gap-2.5 border-b border-charcoal pb-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal transition-colors duration-300 hover:border-raspberry hover:text-raspberry"
-    >
-      <span>View Case Study</span>
-      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
-    </button>
+    <div className="grid grid-cols-2 gap-4 border-y border-white/12 py-4 text-[11px]">
+      <div>
+        <span className="block font-semibold uppercase tracking-[0.16em] text-ivory/55">
+          Scope
+        </span>
+        <span className="mt-1 block font-medium text-white">
+          {project.role}
+        </span>
+      </div>
+      <div>
+        <span className="block font-semibold uppercase tracking-[0.16em] text-ivory/55">
+          Timeline / Status
+        </span>
+        <span className="mt-1 block font-medium tabular-nums text-white">
+          {project.year}
+        </span>
+      </div>
+    </div>
   );
 }
 
-function StackRow({ stack, onWhite = false }: { stack: string[]; onWhite?: boolean }) {
+function StackRow({
+  stack,
+  maxVisible = 6,
+}: {
+  stack: string[];
+  maxVisible?: number;
+}) {
+  const visible = stack.slice(0, maxVisible);
+  const remaining = stack.length - visible.length;
+
   return (
-    <ul className="flex flex-wrap gap-2" aria-label="Technology placeholders">
-      {stack.map((item) => (
+    <ul className="flex flex-wrap gap-2" aria-label="Technologies">
+      {visible.map((item) => (
         <li
           key={item}
-          className={`border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-charcoal/80 ${
-            onWhite
-              ? "border-charcoal/20 bg-ivory"
-              : "border-charcoal/20 bg-white/75"
-          }`}
+          className="border border-white/16 bg-white/[0.04] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ivory/85"
         >
           {item}
         </li>
       ))}
+      {remaining > 0 && (
+        <li className="border border-aqua/35 bg-aqua/[0.08] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-aqua">
+          +{remaining} more
+        </li>
+      )}
     </ul>
+  );
+}
+
+function CaseStudyButton({
+  onClick,
+  solid = false,
+}: {
+  onClick: () => void;
+  solid?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={
+        solid
+          ? "group/btn inline-flex items-center gap-2 bg-raspberry px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-aqua hover:text-midnight"
+          : "group/btn inline-flex items-center gap-2 border border-white/25 bg-white/[0.03] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ivory transition-colors duration-200 hover:border-aqua hover:text-aqua"
+      }
+    >
+      <span>View Case Study</span>
+      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+    </button>
+  );
+}
+
+function ProjectTitleBlock({ project }: { project: ProjectItem }) {
+  const showInlineLogo = Boolean(project.logoSrc && project.imageSrc);
+  return (
+    <div className="flex items-center gap-3.5">
+      {showInlineLogo && project.logoSrc && (
+        <div
+          className={
+            project.logoShape === "circle"
+              ? "relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-white/20"
+              : "relative h-11 w-11 shrink-0 overflow-hidden border border-white/18 bg-white p-1"
+          }
+        >
+          <Image
+            src={project.logoSrc}
+            alt={project.logoAlt ?? `${project.title} logo`}
+            fill
+            sizes="48px"
+            className={
+              project.logoShape === "circle"
+                ? "object-cover scale-[1.03]"
+                : "object-contain"
+            }
+          />
+        </div>
+      )}
+      <div>
+        <h3 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-white">
+          {project.title}
+        </h3>
+        {project.taglineOrSubtitle && (
+          <p className="mt-1.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-aqua">
+            {project.taglineOrSubtitle}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function GalleryThumbStrip({
+  project,
+  onOpen,
+}: {
+  project: ProjectItem;
+  onOpen: (project: ProjectItem, slideIndex: number) => void;
+}) {
+  if (!project.gallery || project.gallery.length <= 1) return null;
+  const cols =
+    project.gallery.length >= 5
+      ? "grid-cols-2 sm:grid-cols-5"
+      : project.gallery.length === 4
+      ? "grid-cols-2 sm:grid-cols-4"
+      : "grid-cols-3";
+
+  return (
+    <div className={`grid ${cols} gap-2.5`}>
+      {project.gallery.map((shot, idx) => (
+        <button
+          key={shot.src}
+          type="button"
+          onClick={() => onOpen(project, idx)}
+          aria-label={`Inspect ${project.title} screenshot: ${shot.caption}`}
+          className="group/thumb relative aspect-[16/9] overflow-hidden border border-white/16 bg-midnight transition-colors hover:border-aqua"
+        >
+          <Image
+            src={shot.src}
+            alt={shot.alt}
+            fill
+            sizes="(max-width: 768px) 45vw, 18vw"
+            className="object-cover object-top transition-transform duration-300 group-hover/thumb:scale-[1.04]"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-midnight/80 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-ivory transition-colors group-hover/thumb:bg-raspberry group-hover/thumb:text-white"
+          >
+            <span className="tabular-nums">0{idx + 1}</span>
+            <span className="truncate pl-1.5">
+              {shot.caption.split(" — ")[0]}
+            </span>
+          </span>
+        </button>
+      ))}
+    </div>
   );
 }
 
 export function SelectedWork() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [slideIndex, setSlideIndex] = useState(0);
   const projects = SELECTED_WORK.projects;
 
-  return (
-    <section id="work" className="relative bg-ivory py-24 md:py-32 lg:py-36">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        <HairlineRule className="mb-10" />
+  const openCaseStudy = (project: ProjectItem, initial = 0) => {
+    setSlideIndex(initial);
+    setActiveProject(project);
+  };
 
+  return (
+    <section
+      id="work"
+      className="relative border-b border-white/12 py-20 md:py-28 lg:py-32"
+    >
+      <div className="mx-auto max-w-[1380px] px-6 md:px-10 lg:px-14">
         {/* Section Header */}
-        <div className="mb-16 grid grid-cols-1 items-end gap-8 md:mb-24 lg:grid-cols-12">
-          <div className="lg:col-span-8">
+        <div className="mb-14 grid grid-cols-1 items-end gap-6 border-b border-white/14 pb-8 md:mb-16 lg:grid-cols-12">
+          <div className="lg:col-span-7">
             <SectionLabel
               index={SELECTED_WORK.sectionIndex}
               label={SELECTED_WORK.sectionLabel}
-              className="mb-6"
+              className="mb-5"
             />
-            <h2 className="font-display text-[clamp(3rem,6.8vw,6rem)] font-normal leading-[0.94] tracking-[-0.025em] text-charcoal">
+            <h2 className="font-display text-[clamp(2.25rem,4.6vw,3.85rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white">
               <LineReveal>
                 {SELECTED_WORK.headlineLead}{" "}
-                <em className="italic text-raspberry">
+                <span className="text-aqua">
                   {SELECTED_WORK.headlineItalic}
-                </em>
+                </span>
               </LineReveal>
             </h2>
           </div>
 
-          <Reveal delay={0.12} className="lg:col-span-4 lg:pb-2">
-            <p className="text-[14px] leading-[1.75] text-charcoal/75 md:text-[15px]">
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <p className="max-w-md text-[14px] leading-[1.72] text-ivory/78 md:text-[15px] lg:ml-auto">
               {SELECTED_WORK.subtitle}
             </p>
           </Reveal>
         </div>
 
-        {/* Distinct Editorial Case Study Spreads */}
-        <div className="space-y-24 md:space-y-32 lg:space-y-36">
+        {/* Distinct Architectural Case Study Layouts */}
+        <div className="space-y-14 md:space-y-20">
           {projects.map((project) => {
-            /* Layout 01: Full-width hero spread */
+            /* Project 01 — Featured Wide Showcase (HackFlow) */
             if (project.layoutVariant === "hero-wide") {
               return (
                 <Reveal key={project.id} className="group">
-                  <article className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-                    <button
-                      type="button"
-                      onClick={() => setActiveProject(project)}
-                      aria-label={`Open case study preview for ${project.title}`}
-                      className="relative block w-full text-left lg:col-span-8"
-                    >
-                      <div className="relative overflow-hidden">
+                  <article className="surface-panel grid grid-cols-1 border border-white/14 transition-colors duration-300 hover:border-aqua/35 lg:grid-cols-12">
+                    <div className="flex flex-col justify-center gap-3 p-3 lg:col-span-8 lg:p-4">
+                      <button
+                        type="button"
+                        onClick={() => openCaseStudy(project, 0)}
+                        aria-label={`Open case study for ${project.title}`}
+                        className="relative block w-full text-left"
+                      >
                         <ArtworkFrame
                           variant={project.artworkVariant}
                           surface="aqua"
-                          aspectClass="aspect-[16/10]"
+                          aspectClass={project.imageSrc ? "aspect-[2/1]" : "aspect-[16/10]"}
                           label={project.aspectLabel}
-                          imageSrc={project.imageSrc}
-                          index={project.index}
-                        />
-                        {/* Hover stamp inside frame */}
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute right-5 top-5 inline-flex items-center gap-1.5 bg-raspberry px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 -translate-y-1"
-                        >
-                          Open Case <ArrowUpRight className="h-3 w-3" />
-                        </span>
-                      </div>
-                    </button>
-
-                    <div className="space-y-6 lg:col-span-4 lg:pl-4">
-                      <span
-                        aria-hidden="true"
-                        className="block font-display text-6xl italic leading-none text-aqua md:text-7xl"
-                      >
-                        {project.index}
-                      </span>
-                      <CaseStudyMeta project={project} />
-                      <h3 className="font-display text-4xl leading-[1.02] tracking-[-0.02em] text-charcoal md:text-[2.95rem]">
-                        {project.title}
-                      </h3>
-                      <p className="text-[15px] leading-[1.75] text-charcoal/80">
-                        {project.summary}
-                      </p>
-                      <StackRow stack={project.stack} />
-                      <div className="pt-2">
-                        <CaseStudyAction onClick={() => setActiveProject(project)} />
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              );
-            }
-
-            /* Layout 02: Inverted asymmetric pair with White gallery frame */
-            if (project.layoutVariant === "asymmetric-pair") {
-              return (
-                <Reveal key={project.id} className="group">
-                  <article className="grid grid-cols-1 items-center gap-10 border-t border-charcoal/18 pt-14 lg:grid-cols-12 lg:gap-16 lg:pt-20">
-                    <div className="order-2 space-y-6 border-l-2 border-raspberry pl-6 md:pl-8 lg:order-1 lg:col-span-5">
-                      <CaseStudyMeta project={project} />
-                      <h3 className="font-display text-4xl leading-[1.02] tracking-[-0.02em] text-charcoal md:text-5xl">
-                        {project.title}
-                      </h3>
-                      <p className="text-[15px] leading-[1.78] text-charcoal/80">
-                        {project.summary}
-                      </p>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">
-                        Role: <span className="text-charcoal">{project.role}</span>
-                      </p>
-                      <StackRow stack={project.stack} onWhite />
-                      <div className="pt-2">
-                        <CaseStudyAction onClick={() => setActiveProject(project)} />
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveProject(project)}
-                      aria-label={`Open case study preview for ${project.title}`}
-                      className="order-1 block w-full text-left lg:order-2 lg:col-span-6 lg:col-start-7"
-                    >
-                      <div className="relative bg-white p-3 md:p-5">
-                        <ArtworkFrame
-                          variant={project.artworkVariant}
-                          surface="ivory"
-                          aspectClass="aspect-[4/5]"
-                          label={project.aspectLabel}
-                          imageSrc={project.imageSrc}
-                          index={project.index}
-                        />
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute right-8 top-8 inline-flex items-center gap-1.5 bg-charcoal px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 -translate-y-1"
-                        >
-                          Inspect <ArrowUpRight className="h-3 w-3" />
-                        </span>
-                      </div>
-                    </button>
-                  </article>
-                </Reveal>
-              );
-            }
-
-            /* Layout 03: Aqua Splash editorial showcase band */
-            if (project.layoutVariant === "aqua-band") {
-              return (
-                <Reveal key={project.id} className="group">
-                  <article className="bg-aqua px-6 py-10 md:px-12 md:py-14 lg:px-16 lg:py-16">
-                    <div className="mb-8 flex flex-wrap items-end justify-between gap-6 border-b border-charcoal/20 pb-6">
-                      <div className="space-y-3">
-                        <CaseStudyMeta project={project} inverted />
-                        <h3 className="font-display text-4xl leading-[1] tracking-[-0.02em] text-charcoal md:text-6xl">
-                          {project.title}
-                        </h3>
-                      </div>
-                      <CaseStudyAction onClick={() => setActiveProject(project)} />
-                    </div>
-
-                    <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-                      <button
-                        type="button"
-                        onClick={() => setActiveProject(project)}
-                        aria-label={`Open case study preview for ${project.title}`}
-                        className="relative block w-full text-left lg:col-span-8"
-                      >
-                        <ArtworkFrame
-                          variant={project.artworkVariant}
-                          surface="white"
-                          aspectClass="aspect-[16/9]"
-                          label={project.aspectLabel}
-                          imageSrc={project.imageSrc}
-                          index={project.index}
+                          imageSrc={project.imageSrc ?? project.logoSrc}
+                          imageAlt={
+                            project.imageSrc
+                              ? project.gallery?.[0]?.alt ?? project.title
+                              : project.logoAlt ?? `${project.title} logo`
+                          }
+                          imageFit={project.imageSrc ? "cover" : "contain"}
+                          index={`CASE ${project.index}`}
                         />
                       </button>
 
-                      <div className="space-y-6 lg:col-span-4 lg:pb-2">
-                        <p className="text-[15px] leading-[1.78] text-charcoal/85">
+                      <GalleryThumbStrip
+                        project={project}
+                        onOpen={openCaseStudy}
+                      />
+                    </div>
+
+                    <div className="flex flex-col justify-between gap-6 border-t border-white/12 p-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:p-8">
+                      <div className="space-y-5">
+                        <CaseStudyMeta project={project} />
+                        <ProjectTitleBlock project={project} />
+                        <p className="text-[14px] leading-[1.72] text-ivory/80 md:text-[15px]">
                           {project.summary}
                         </p>
-                        <StackRow stack={project.stack} />
+                        <CaseStudySpecs project={project} />
+                        <StackRow
+                          stack={project.stack}
+                          maxVisible={project.cardStackCount}
+                        />
+                      </div>
+
+                      <div className="pt-2">
+                        <CaseStudyButton
+                          solid
+                          onClick={() => openCaseStudy(project, 0)}
+                        />
                       </div>
                     </div>
                   </article>
@@ -251,43 +287,163 @@ export function SelectedWork() {
               );
             }
 
-            /* Layout 04: Offset split with Deep Raspberry graphic stage */
+            /* Project 02 — Asymmetric Split (SolarX) */
+            if (project.layoutVariant === "asymmetric-pair") {
+              return (
+                <Reveal key={project.id} className="group">
+                  <article className="surface-panel grid grid-cols-1 items-stretch border border-white/14 transition-colors duration-300 hover:border-aqua/35 lg:grid-cols-12">
+                    <div className="order-2 flex flex-col justify-between gap-6 border-t border-white/12 p-6 lg:order-1 lg:col-span-5 lg:border-r lg:border-t-0 lg:p-9">
+                      <div className="space-y-5">
+                        <CaseStudyMeta project={project} />
+                        <ProjectTitleBlock project={project} />
+                        <p className="text-[14px] leading-[1.72] text-ivory/80 md:text-[15px]">
+                          {project.summary}
+                        </p>
+                        <CaseStudySpecs project={project} />
+                        <StackRow
+                          stack={project.stack}
+                          maxVisible={project.cardStackCount}
+                        />
+                      </div>
+
+                      <div className="pt-2">
+                        <CaseStudyButton
+                          onClick={() => openCaseStudy(project, 0)}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="order-1 flex flex-col justify-center gap-3 p-3 lg:order-2 lg:col-span-7 lg:p-4">
+                      <button
+                        type="button"
+                        onClick={() => openCaseStudy(project, 0)}
+                        aria-label={`Open case study for ${project.title}`}
+                        className="block w-full text-left"
+                      >
+                        <ArtworkFrame
+                          variant={project.artworkVariant}
+                          surface="ivory"
+                          aspectClass="aspect-[16/10]"
+                          label={project.aspectLabel}
+                          imageSrc={project.imageSrc}
+                          imageAlt={project.gallery?.[0]?.alt ?? project.title}
+                          index={`CASE ${project.index}`}
+                        />
+                      </button>
+
+                      <GalleryThumbStrip
+                        project={project}
+                        onOpen={openCaseStudy}
+                      />
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            }
+
+            /* Project 03 — Luminous Aqua-Tinted Frosted Band (AquaSecure) */
+            if (project.layoutVariant === "aqua-band") {
+              return (
+                <Reveal key={project.id} className="group">
+                  <article className="border border-aqua/38 bg-aqua/[0.11] p-6 backdrop-blur-md md:p-10">
+                    <div className="mb-8 flex flex-wrap items-end justify-between gap-6 border-b border-aqua/25 pb-6">
+                      <div className="space-y-2.5">
+                        <CaseStudyMeta project={project} />
+                        <ProjectTitleBlock project={project} />
+                      </div>
+                      <CaseStudyButton
+                        solid
+                        onClick={() => setActiveProject(project)}
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+                      <div className="flex flex-col gap-3 lg:col-span-8">
+                        <button
+                          type="button"
+                          onClick={() => openCaseStudy(project, 0)}
+                          aria-label={`Open case study for ${project.title}`}
+                          className="block w-full text-left"
+                        >
+                          <ArtworkFrame
+                            variant={project.artworkVariant}
+                            surface="white"
+                            aspectClass={project.imageSrc ? "aspect-[2/1]" : "aspect-[16/9]"}
+                            label={project.aspectLabel}
+                            imageSrc={project.imageSrc}
+                            imageAlt={project.gallery?.[0]?.alt ?? project.title}
+                            index={`CASE ${project.index}`}
+                          />
+                        </button>
+
+                        <GalleryThumbStrip
+                          project={project}
+                          onOpen={openCaseStudy}
+                        />
+                      </div>
+
+                      <div className="surface-panel-strong space-y-5 border border-white/14 p-6 lg:col-span-4">
+                        <p className="text-[14px] leading-[1.72] text-ivory/82 md:text-[15px]">
+                          {project.summary}
+                        </p>
+                        <CaseStudySpecs project={project} />
+                        <StackRow
+                          stack={project.stack}
+                          maxVisible={project.cardStackCount}
+                        />
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            }
+
+            /* Project 04 — Deep Raspberry-Accented Split (Skill Match) */
             return (
               <Reveal key={project.id} className="group">
-                <article className="grid grid-cols-1 items-center gap-10 border-t border-charcoal/18 pt-14 lg:grid-cols-12 lg:gap-14 lg:pt-20">
-                  <button
-                    type="button"
-                    onClick={() => setActiveProject(project)}
-                    aria-label={`Open case study preview for ${project.title}`}
-                    className="relative block w-full text-left lg:col-span-7"
-                  >
-                    <ArtworkFrame
-                      variant={project.artworkVariant}
-                      surface="raspberry"
-                      aspectClass="aspect-[5/4]"
-                      label={project.aspectLabel}
-                      imageSrc={project.imageSrc}
-                      index={project.index}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute right-5 top-5 inline-flex items-center gap-1.5 bg-aqua px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 -translate-y-1"
+                <article className="surface-panel grid grid-cols-1 items-stretch border border-raspberry/45 transition-colors duration-300 hover:border-raspberry/75 lg:grid-cols-12">
+                  <div className="flex flex-col justify-center gap-3 p-3 lg:col-span-7 lg:p-4">
+                    <button
+                      type="button"
+                      onClick={() => openCaseStudy(project, 0)}
+                      aria-label={`Open case study for ${project.title}`}
+                      className="block w-full text-left"
                     >
-                      Open Case <ArrowUpRight className="h-3 w-3" />
-                    </span>
-                  </button>
+                      <ArtworkFrame
+                        variant={project.artworkVariant}
+                        surface="raspberry"
+                        aspectClass={project.imageSrc ? "aspect-[5/2]" : "aspect-[16/10]"}
+                        label={project.aspectLabel}
+                        imageSrc={project.imageSrc}
+                        imageAlt={project.gallery?.[0]?.alt ?? project.title}
+                        index={`CASE ${project.index}`}
+                      />
+                    </button>
 
-                  <div className="space-y-6 lg:col-span-5">
-                    <CaseStudyMeta project={project} />
-                    <h3 className="font-display text-4xl leading-[1.02] tracking-[-0.02em] text-charcoal md:text-5xl">
-                      {project.title}
-                    </h3>
-                    <p className="text-[15px] leading-[1.78] text-charcoal/80">
-                      {project.summary}
-                    </p>
-                    <StackRow stack={project.stack} />
+                    <GalleryThumbStrip
+                      project={project}
+                      onOpen={openCaseStudy}
+                    />
+                  </div>
+
+                  <div className="flex flex-col justify-between gap-6 border-t border-white/12 p-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:p-9">
+                    <div className="space-y-5">
+                      <CaseStudyMeta project={project} />
+                      <ProjectTitleBlock project={project} />
+                      <p className="text-[14px] leading-[1.72] text-ivory/80 md:text-[15px]">
+                        {project.summary}
+                      </p>
+                      <CaseStudySpecs project={project} />
+                      <StackRow
+                        stack={project.stack}
+                        maxVisible={project.cardStackCount}
+                      />
+                    </div>
+
                     <div className="pt-2">
-                      <CaseStudyAction onClick={() => setActiveProject(project)} />
+                      <CaseStudyButton
+                        onClick={() => openCaseStudy(project, 0)}
+                      />
                     </div>
                   </div>
                 </article>
@@ -299,6 +455,8 @@ export function SelectedWork() {
 
       <ProjectDrawer
         project={activeProject}
+        slideIndex={slideIndex}
+        onSlideChange={setSlideIndex}
         onClose={() => setActiveProject(null)}
       />
     </section>
